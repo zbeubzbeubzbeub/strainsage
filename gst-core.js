@@ -159,6 +159,29 @@ function initials2(k){var a=alphaToks(k).filter(t=>!STOP_INI.test(t));return a.l
 // clé de breeder commune aux deux côtés : « K.C. BRAINS » = « KC Brains », « FAST BUDS » = « FastBuds Seeds »
 var BR_GENERIC=/\b(?:seeds?|seed ?bank|seedbank|semillas|genetics?|geneticas?|company|co|organization|organisation|farms?|family|bank|the|inc|ltd|sl)\b/g;
 function breederKey(b){var j=joinLetters(base0(b)),k=j.replace(BR_GENERIC,' ').replace(/\s+/g,'');return k||j.replace(/\s+/g,'');}
+/* logos de banque : breeder du catalogue → slugs de assets/banques/index.json ({slug:{nom,fichier,fond}}), [] si aucun.
+   Plus strict que breederKey : « Humboldt Seed Organization » et « Humboldt Seeds Company » sont deux banques.
+   Reconnu si la clé de la banque égale le breeder entier (une seule banque), sinon ses premiers mots (« Fast Buds Auto »,
+   « Mamiko Seeds Regular ») et/ou ses derniers mots (« 420 Fastbuds ») : « Geneseeds y Nemeseeds » donne les deux banques.
+   Jamais des mots du milieu (« The Original Big Buddha Family Farms » n'est pas Buddha Seeds) ;
+   clé de moins de 4 caractères (« 00 », « T.H. ») : breeder entier seulement. À chaque place, la clé la plus longue l'emporte. */
+function bqToks(s){return joinLetters(base0(s)).split(' ').filter(function(t){return t&&!/^(?:seeds?|seedbank|bank|the)$/.test(t);});}
+function banqueSlugs(breeder,index){
+  var bt=bqToks(breeder),raw=joinLetters(base0(breeder)).replace(/ /g,''),best={},len={};
+  if(!raw||!index)return [];
+  function keep(place,slug,l){if(!best[place]||l>len[place]){best[place]=slug;len[place]=l;}}
+  Object.keys(index).forEach(function(slug){
+    [index[slug]&&index[slug].nom,slug].forEach(function(n){
+      var k=bqToks(n).join('');
+      if(joinLetters(base0(n)).replace(/ /g,'')===raw||(!!k&&k===bt.join('')))return keep('tout',slug,k.length||99);
+      for(var i=0;k.length>=4&&i<bt.length;i++)for(var j=i,s='';j<bt.length&&s.length<k.length;j++){s+=bt[j];
+        if(s===k){if(i===0)keep('debut',slug,k.length);else if(j===bt.length-1)keep('fin',slug,k.length);}}
+    });
+  });
+  if(best.tout)return [best.tout];
+  return [best.debut,best.fin].filter(function(s,i,a){return s&&a.indexOf(s)===i;});
+}
+function banqueSlug(breeder,index){return banqueSlugs(breeder,index)[0]||null;}
 // clé de catalogue côté chat : même normalisation que le nom de base de l'admin (« S.A.D. » → « sad »)
 function key0(s){return joinLetters(base0(s));}
 function buildMatcher(R0,opts){
@@ -270,7 +293,7 @@ function groupOf(strict,breeder,type){return [strict,base0(breeder),type||''].jo
 var API={nrm:nrm,clean:clean,DEF_RULES:DEF_RULES,compileRules:compileRules,rules:rules,setSettingsSource:setSettingsSource,escRe:escRe,words:words,
   findPack:findPack,displayName:displayName,parseNombre:parseNombre,LABELS:LABELS,nums:nums,parseDesc:parseDesc,
   SIM_REVIEW:SIM_REVIEW,base0:base0,key0:key0,PACK_RE:PACK_RE,breederWords:breederWords,stripEdges:stripEdges,joinLetters:joinLetters,cleanName:cleanName,
-  alphaToks:alphaToks,trig:trig,MATCH_OPTS:MATCH_OPTS,STOP_INI:STOP_INI,initials2:initials2,BR_GENERIC:BR_GENERIC,breederKey:breederKey,
+  alphaToks:alphaToks,trig:trig,MATCH_OPTS:MATCH_OPTS,STOP_INI:STOP_INI,initials2:initials2,BR_GENERIC:BR_GENERIC,breederKey:breederKey,banqueSlug:banqueSlug,banqueSlugs:banqueSlugs,
   buildMatcher:buildMatcher,similar:similar,decisionKey:decisionKey,sameBreeder:sameBreeder,matchVariety:matchVariety,groupOf:groupOf};
 if(typeof module==='object'&&module.exports)module.exports=API;
 root.GSTCore=API;

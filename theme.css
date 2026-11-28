@@ -135,4 +135,9 @@ html{caret-color:var(--gold);scrollbar-color:var(--line2) transparent;accent-col
 .cat-line{display:flex;align-items:baseline;gap:8px}
 .cat-line .cat-dots{flex:1;min-width:12px;border-bottom:1px dotted var(--line2);transform:translateY(-4px)}
 .cat-line .cat-price{color:var(--copper);font-family:var(--font-display);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+/* logo de banque (banques.js) : fond fixe selon le logo (ivoire ou noir de la maison), le même dans les deux thèmes */
+.bq-logo{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;padding:3px;margin-right:7px;vertical-align:middle;border-radius:2px;box-shadow:inset 0 0 0 1px var(--line2)}
+.bq-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.bq-clair{background:#f2eee3}.bq-sombre{background:#232220}
+.bq-item{display:inline-flex;align-items:center;max-width:100%;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

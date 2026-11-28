@@ -74,7 +74,7 @@
         return '<a class="ogs-card'+(p.inStock?'':' out')+'" href="'+esc(lien(p))+'" target="_blank" rel="noopener">'+
           (p.image?'<img src="'+esc(p.image)+'" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+
           '<span class="ogs-txt"><b>'+esc(String(p.name).split(/\s+[—–-]\s+/)[0])+'</b>'+
-          '<small>'+esc([p.breeder,TYPES[p.type]].filter(Boolean).join(' · '))+'</small>'+
+          '<small>'+(window.Banques?Banques.logo(p.breeder,16):'')+esc([p.breeder,TYPES[p.type]].filter(Boolean).join(' · '))+'</small>'+
           '<span class="ogs-meta"><span class="ogs-price">'+(p.price!=null?'dès '+prix(p.price):'')+'</span><span class="ogs-badge">'+(p.inStock?'En stock':'Rupture')+'</span></span>'+
           '<span class="ogs-cta">'+(p.inStock?"Commander sur OG's Farm":'Voir le produit')+' <span aria-hidden="true">↗</span></span></span></a>';
       }).join('')+'</div>';
