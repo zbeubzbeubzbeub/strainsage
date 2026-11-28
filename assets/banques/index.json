@@ -37,7 +37,7 @@
  "blackskull": {
   "nom": "Blackskull",
   "fichier": "blackskull.webp",
-  "fond": "clair"
+  "fond": "sombre"
  },
  "blimburn-seeds": {
   "nom": "Blimburn Seeds",
@@ -57,7 +57,7 @@
  "cbd-buds": {
   "nom": "CBD+ Buds",
   "fichier": "cbd-buds.webp",
-  "fond": "clair"
+  "fond": "sombre"
  },
  "compound-genetics": {
   "nom": "Compound Genetics",
@@ -117,7 +117,7 @@
  "eva-seeds": {
   "nom": "Eva Seeds",
   "fichier": "eva-seeds.webp",
-  "fond": "clair"
+  "fond": "sombre"
  },
  "expert-seeds": {
   "nom": "Expert Seeds",
@@ -152,7 +152,7 @@
  "genehtik-seeds": {
   "nom": "Genehtik Seeds",
   "fichier": "genehtik-seeds.webp",
-  "fond": "clair"
+  "fond": "sombre"
  },
  "geneseeds": {
   "nom": "Geneseeds",
@@ -167,12 +167,12 @@
  "grassomatic": {
   "nom": "Grassomatic",
   "fichier": "grassomatic.webp",
-  "fond": "sombre"
+  "fond": "clair"
  },
  "grateful-seeds": {
   "nom": "Grateful Seeds",
   "fichier": "grateful-seeds.webp",
-  "fond": "clair"
+  "fond": "sombre"
  },
  "green-house": {
   "nom": "Green House",
@@ -217,7 +217,7 @@
  "mamiko-seeds": {
   "nom": "Mamiko Seeds",
   "fichier": "mamiko-seeds.webp",
-  "fond": "clair"
+  "fond": "sombre"
  },
  "medical-seeds": {
   "nom": "Medical Seeds",
@@ -237,7 +237,7 @@
  "nemeseeds": {
   "nom": "Nemeseeds",
   "fichier": "nemeseeds.webp",
-  "fond": "clair"
+  "fond": "sombre"
  },
  "nirvana": {
   "nom": "Nirvana",
@@ -282,7 +282,7 @@
  "r-kiem-seeds": {
   "nom": "R-Kiem Seeds",
   "fichier": "r-kiem-seeds.webp",
-  "fond": "clair"
+  "fond": "sombre"
  },
  "ripper-seeds": {
   "nom": "Ripper Seeds",
@@ -372,7 +372,7 @@
  "vision-seeds": {
   "nom": "Vision Seeds",
   "fichier": "vision-seeds.webp",
-  "fond": "clair"
+  "fond": "sombre"
  },
  "white-label": {
   "nom": "White Label",
