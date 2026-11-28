@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=20261027">
+<link rel="stylesheet" href="theme.css?v=20261128">
 <meta name="theme-color" content="#171614">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -560,9 +560,10 @@ select,input[type="number"],input[type="text"],input[type="search"]{accent-color
 
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script src="gst-core.js?v=20261021"></script>
+<script src="gst-core.js?v=20261128"></script>
+<script src="banques.js?v=20261128"></script>
 <script src="lightbox.js?v=20261022"></script>
-<script src="ogsfarm.js?v=20261111"></script>
+<script src="ogsfarm.js?v=20261128"></script>
 <script>
 
 /* ══ THÈME ══ */
@@ -645,6 +646,8 @@ function toast(msg,type){
   setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(8px)';t.style.transition='all .3s';setTimeout(()=>t.remove(),300);},2500);
 }
 function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+// nom du breeder précédé du logo de sa banque (banques.js) ; banque inconnue : le nom seul
+function bq(b,h){return window.Banques?Banques.nom(b,h||18):esc(b);}
 
 /* ══ DASHBOARD ══ */
 async function loadDashboard(){
@@ -1378,7 +1381,7 @@ function detailHtml(r){
     ['Floraison',fmtRange(r.floraison_sem_min,r.floraison_sem_max)+' sem. · auto '+fmtVal(r.autofloraison)],
     ['Culture','difficulté '+fmtVal(r.difficulte)+' · hauteur '+fmtVal(r.hauteur)+' · rendement '+fmtVal(r.rendement)+' · moisissure '+fmtVal(r.resistance_moisissure)],
     ['Environnement','indoor '+fmtVal(r.indoor)+' · outdoor '+fmtVal(r.outdoor)+' · serre '+fmtVal(r.serre)],
-    ['Banques de graines',r.produits&&r.produits.length?r.produits.slice(0,30).map(function(p){var t=esc(p.breeder||'?')+(p.nom_commercial?' — '+esc(p.nom_commercial):'');return p.url?'<a href="'+h(p.url)+'" target="_blank" rel="noopener">'+t+'</a>':t;}).join(' · ')+(r.produits.length>30?' …':''):'<span class="vdb-null">—</span>'],
+    ['Banques de graines',r.produits&&r.produits.length?r.produits.slice(0,30).map(function(p){var t=bq(p.breeder||'?')+(p.nom_commercial?' — '+esc(p.nom_commercial):'');return p.url?'<a href="'+h(p.url)+'" target="_blank" rel="noopener">'+t+'</a>':t;}).join(' · ')+(r.produits.length>30?' …':''):'<span class="vdb-null">—</span>'],
     ['Sources',r.sources&&r.sources.length?r.sources.map(function(s){return '<a href="'+h(s.url)+'" target="_blank" rel="noopener">'+esc(s.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))+'</a> · '+fmtVal(s.type)+' · '+fmtVal(s.date);}).join('<br>'):'<span style="color:var(--red)">aucune</span>']];
   if(r.description!==undefined)rows.push(['Description',r.description?esc(r.description.slice(0,300))+(r.description.length>300?'…':''):'<span class="vdb-null">null</span>']);
   if(r.photos!==undefined)rows.push(['Photo',r.photos&&r.photos.length?'<img src="'+h(r.photos[0])+'" data-zoom="'+h(r.photos[0])+'" alt="Photo de '+h(r.nom)+'" width="72" height="72" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px" onerror="this.replaceWith(document.createTextNode(\'image inaccessible \'))"> '+(r.photos.length>1?r.photos.length+' photos':''):'<span class="vdb-null">—</span>']);
@@ -1389,7 +1392,7 @@ function previewRow(r,i,prefix){
   return '<tr><td><b style="font-weight:500">'+esc(r.nom)+'</b></td><td>'+fmtList(r.alias,2)+'</td><td>'+fmtVal(r.type)+(r.dominante?' <span class="vdb-note">('+esc(r.dominante)+')</span>':'')+(r.autofloraison?' <span class="td-badge gold">auto</span>':'')+'</td>'+
     '<td>'+fmtRange(r.thc_min,r.thc_max)+'</td><td>'+fmtRange(r.cbd_min,r.cbd_max)+'</td><td>'+fmtRange(r.floraison_sem_min,r.floraison_sem_max)+'</td>'+
     '<td>'+(r.parents.length?esc(r.parents.slice(0,3).join(' × ')):'<span class="vdb-null">—</span>')+'</td>'+
-    '<td>'+(r.produits.length?esc(uniq(r.produits.map(function(p){return p.breeder;}).filter(Boolean)).slice(0,3).join(', '))+(r.produits.length>3?' …':''):'<span class="vdb-null">—</span>')+'</td>'+
+    '<td>'+(r.produits.length?uniq(r.produits.map(function(p){return p.breeder;}).filter(Boolean)).slice(0,3).map(function(b){return bq(b,16);}).join(', ')+(r.produits.length>3?' …':''):'<span class="vdb-null">—</span>')+'</td>'+
     '<td>'+(r.sources.length?'<span class="td-badge green">'+r.sources.length+'</span>':'<span class="td-badge red">aucune</span>')+'</td>'+
     '<td><button class="btn btn-secondary" style="height:26px;padding:0 9px" onclick="vdbToggleDetail(\''+prefix+'\','+i+')">détails</button></td></tr>'+
     '<tr id="'+prefix+'-d'+i+'" style="display:none"><td colspan="10" style="padding:0">'+detailHtml(r)+'</td></tr>';
@@ -2075,7 +2078,7 @@ function renderList(){
   var list=G.entries.filter(e=>(!onlyDispo||e.dispo!=='0')&&(!q||nrm(e.variete+' '+e.breeder).indexOf(q)>-1));
   $('gstCount').textContent=G.entries.length?list.length+' article'+(list.length>1?'s':'')+(list.length>60?' · 60 premiers affichés':''):'Aucun article';
   $('gstBody').innerHTML=list.slice(0,60).map(e=>'<tr><td>'+(e.photo?'<img src="'+esc(e.photo).replace(/"/g,'&quot;')+'" data-zoom="" data-gst="'+esc(e.codigo).replace(/"/g,'&quot;')+'" alt="Photo de '+esc(e.variete).replace(/"/g,'&quot;')+'" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover;border-radius:8px" onerror="this.remove()">':'')+'</td>'+
-    '<td><b style="font-weight:600">'+esc(e.variete)+'</b><div class="vdb-note">'+esc(e.codigo)+'</div></td><td>'+esc(e.breeder||'—')+'</td><td>'+(TYPE_TXT[e.type]||'—')+(e.nb?' · '+esc(e.nb)+' gr.':'')+'</td>'+
+    '<td><b style="font-weight:600">'+esc(e.variete)+'</b><div class="vdb-note">'+esc(e.codigo)+'</div></td><td>'+bq(e.breeder||'—')+'</td><td>'+(TYPE_TXT[e.type]||'—')+(e.nb?' · '+esc(e.nb)+' gr.':'')+'</td>'+
     '<td>'+(e.thcMax?esc(e.thcMin&&e.thcMin!==e.thcMax?e.thcMin+'–'+e.thcMax:e.thcMax)+' %':'<span class="vdb-null">—</span>')+'</td><td>'+(e.floMax?esc(e.floMin&&e.floMin!==e.floMax?e.floMin+'–'+e.floMax:e.floMax)+' sem.':'<span class="vdb-null">—</span>')+'</td>'+
     '<td>'+(e.pvp?esc(Number(e.pvp).toFixed(2).replace('.',','))+' €':'—')+'</td><td>'+(e.retire?'<span class="td-badge red">Retiré</span>':e.dispo==='0'?'<span class="td-badge red">Rupture</span>':e.dispo==='2'?'<span class="td-badge gold">Stock bas</span>':'<span class="td-badge green">Disponible</span>')+'</td>'+
     '<td>'+(e.varieteId?'<span class="td-badge green">✓</span>':e.statut==='v'?'<span class="td-badge gold" title="à vérifier">?</span>':'<span class="vdb-null">—</span>')+'</td></tr>').join('')||'<tr><td colspan="9"><div class="empty-state">Lance une synchronisation pour charger le catalogue.</div></td></tr>';
@@ -2182,7 +2185,7 @@ async function renderMatch(){
   // une seule ligne par décision (SAD, SAD Fast Version et Auto SAD partagent la même variété de base)
   var byKey={};G.review=G.review.filter(r=>{var k=r.key+'>'+r.candidat;if(byKey[k]){byKey[k].n+=r.n;if(byKey[k].nom.indexOf(r.nom)<0)byKey[k].nom+=' / '+r.nom;return false;}byKey[k]=r;return true;});
   $('gstReviewCount').textContent='('+G.review.length+')';
-  $('gstReviewBody').innerHTML=G.review.slice(0,150).map((r,i)=>'<tr><td><b style="font-weight:600">'+esc(r.nom)+'</b><div class="vdb-note">'+esc(r.breeder||'—')+(r.brut&&r.brut!==r.nom?' · '+esc(r.brut):'')+'</div></td>'+
+  $('gstReviewBody').innerHTML=G.review.slice(0,150).map((r,i)=>'<tr><td><b style="font-weight:600">'+esc(r.nom)+'</b><div class="vdb-note">'+bq(r.breeder||'—',16)+(r.brut&&r.brut!==r.nom?' · '+esc(r.brut):'')+'</div></td>'+
     '<td>'+esc(G.M.nom[r.candidat]||r.candidat)+'<div class="vdb-note">'+esc(r.candidat)+'</div></td><td>'+esc(({'1':'1 · nom strict','2':'2 · nom souple','3':'3 · similarité','a':'acronyme','m':'manuel'})[r.niveau]||r.niveau)+'</td><td>'+esc(r.score)+'</td><td>'+r.n+'</td>'+
     '<td style="white-space:nowrap"><button class="btn btn-primary" onclick="gstDecide('+i+',\'valide\')">Valider</button> <button class="btn btn-secondary" onclick="gstDecide('+i+',\'rejete\')">Rejeter</button></td></tr>').join('')
     ||'<tr><td colspan="6"><div class="empty-state">Rien à vérifier.</div></td></tr>';
@@ -2226,7 +2229,7 @@ function packShape(raw){
   return 'aucun nombre';
 }
 function auditOf(list,view,showGranel){
-  var A={articles:0,sansRaw:0,packInconnu:0,formes:{},declNonId:0,residus:{},granelSeul:0,granelSeulEx:[],coupees:0,coupeesEx:[],ruptureNormale:0,ruptureAvecVrac:0,mauvaisParBreeder:{}};
+  var A={articles:0,sansRaw:0,packInconnu:0,formes:{},declNonId:0,residus:{},granelSeul:0,granelSeulEx:[],coupees:0,coupeesEx:[],ruptureNormale:0,ruptureAvecVrac:0,mauvaisParBreeder:{},parBreeder:{}};
   var byBase={},byGroup={},byBreederBases={};
   list.forEach(a=>{
     var v=a[view];if(!v){A.sansRaw++;return;}
@@ -2242,6 +2245,7 @@ function auditOf(list,view,showGranel){
     var bk=v.base+'|'+base0(a.breeder);(byBase[bk]=byBase[bk]||[]).push({a:a,v:v});
     (byGroup[v.groupe]=byGroup[v.groupe]||[]).push({a:a,v:v});
     var bb=byBreederBases[a.breeder]||(byBreederBases[a.breeder]={});bb[v.base]=(bb[v.base]||0)+1;
+    A.parBreeder[a.breeder||'']=(A.parBreeder[a.breeder||'']||0)+1;
   });
   // variétés de base dont seuls des formats vrac sont visibles côté client
   Object.keys(byBase).forEach(k=>{
@@ -2301,7 +2305,9 @@ function auditHtml(S,C,labels){
   h+='<div class="vdb-info"><div class="vdb-sub">4. Exemples — variétés coupées</div>'+(S.coupeesEx.map(esc).join(' · ')||'—')+(C?'<br><span class="vdb-note">parseur actuel :</span> '+(C.coupeesEx.map(esc).join(' · ')||'—'):'')+'</div>';
   var br=topN(S.mauvaisParBreeder,30);
   h+='<div class="vdb-info"><div class="vdb-sub">6. Top 30 des breeders avec le plus d\'articles mal découpés (stocké → parseur actuel)</div><ul class="vdb-list">'+
-    br.map(x=>'<li>'+esc(x[0])+' : '+x[1]+(C?' → '+(C.mauvaisParBreeder[x[0]]||0):'')+'</li>').join('')+'</ul></div>';
+    br.map(x=>'<li>'+bq(x[0],16)+' : '+x[1]+(C?' → '+(C.mauvaisParBreeder[x[0]]||0):'')+'</li>').join('')+'</ul></div>';
+  if(window.Banques&&Banques.pret()){var sans=topN(S.parBreeder,1e4).filter(x=>!Banques.slug(x[0]));
+    h+='<div class="vdb-info"><div class="vdb-sub">7. Breeders sans logo de banque ('+sans.length+' sur '+Object.keys(S.parBreeder).length+') : le nom reste en texte</div>'+(sans.map(x=>esc(x[0]||'(vide)')+' · '+x[1]).join(' · ')||'aucun')+'</div>';}
   return h;
 }
 function auditText(S,C){
@@ -2358,7 +2364,7 @@ window.gstInspect=async function(){
   var pk=v=>v?(v.nb==null||isNaN(v.nb)?'<span class="td-badge red">inconnu</span>':(v.off?(v.nb-v.off)+' + '+v.off+' offerte(s) = '+v.nb:v.nb)):'—';
   var cell=(a,k)=>{var s=a.stored[k],c=a.current&&a.current[k];var same=!a.current||String(s)===String(c);return esc(String(s==null?'—':s))+(same?'':'<div class="vdb-note" style="color:var(--badge-gold-color)">→ '+esc(String(c==null?'—':c))+'</div>');};
   $('gstInspectOut').innerHTML='<div class="vdb-note">'+hits.length+' article(s) pour « '+esc(q)+' » · en doré : ce que donnerait le parseur actuel</div><div style="overflow-x:auto"><table><thead><tr><th>Nom brut</th><th>Variété stockée</th><th>Nom de base</th><th>Déclinaison</th><th>Pack</th><th>Vrac</th><th>Dispo</th><th>Groupe</th><th>Rapprochement</th></tr></thead><tbody>'+
-    hits.slice(0,80).map(a=>'<tr><td>'+esc(a.raw||'—')+'<div class="vdb-note">'+esc(a.code)+' · '+esc(a.breeder)+'</div></td><td>'+cell(a,'variete')+'</td><td>'+cell(a,'base')+'</td><td>'+cell(a,'decl')+'</td>'+
+    hits.slice(0,80).map(a=>'<tr><td>'+esc(a.raw||'—')+'<div class="vdb-note">'+esc(a.code)+' · '+bq(a.breeder,16)+'</div></td><td>'+cell(a,'variete')+'</td><td>'+cell(a,'base')+'</td><td>'+cell(a,'decl')+'</td>'+
       '<td>'+pk(a.stored)+(a.current&&String(a.current.nb)!==String(a.stored.nb)?'<div class="vdb-note" style="color:var(--badge-gold-color)">→ '+pk(a.current)+'</div>':'')+'</td><td>'+cell(a,'granel')+'</td>'+
       '<td>'+(a.retire?'retiré':a.dispo==='0'?'rupture':a.dispo==='2'?'stock bas':'oui')+'</td><td>'+cell(a,'groupe')+'</td><td>'+esc(STATUT[a.statut]||a.statut||'—')+'</td></tr>').join('')+'</tbody></table></div>';
   G.inspectText='INSPECTION « '+q+' » ('+hits.length+' articles)\nnom brut | variété stockée → actuelle | base stockée → actuelle | déclinaison | graines (offertes) stocké → actuel | vrac stocké → actuel | dispo | groupe stocké → actuel | rapprochement\n'+
@@ -2547,7 +2553,7 @@ window.ogsTester=async function(){
   var l=OGSFarm.trouver(q);
   out.innerHTML='<div class="vdb-note">Nom normalisé : <code>'+esc(OGSFarm.normalizeStrain(q))+'</code> · '+l.length+' produit'+(l.length>1?'s':'')+'</div>'+
     (l.length?'<table><thead><tr><th>Produit</th><th>Breeder</th><th>Type</th><th>Prix</th><th>Stock</th></tr></thead><tbody>'+l.slice(0,20).map(function(p){
-      return '<tr><td><a href="'+esc(OGSFarm.lien(p)).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+esc(p.name)+'</a></td><td>'+esc(p.breeder||'—')+'</td><td>'+esc(p.type||'—')+'</td><td>'+(p.price!=null?esc(String(p.price).replace('.',','))+' €':'—')+'</td><td>'+(p.inStock?'<span class="td-badge green">En stock</span>':'<span class="td-badge red">Rupture</span>')+'</td></tr>';}).join('')+'</tbody></table>':'');
+      return '<tr><td><a href="'+esc(OGSFarm.lien(p)).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+esc(p.name)+'</a></td><td>'+bq(p.breeder||'—')+'</td><td>'+esc(p.type||'—')+'</td><td>'+(p.price!=null?esc(String(p.price).replace('.',','))+' €':'—')+'</td><td>'+(p.inStock?'<span class="td-badge green">En stock</span>':'<span class="td-badge red">Rupture</span>')+'</td></tr>';}).join('')+'</tbody></table>':'');
 };
 OGSFarm.charger().then(ogsInfo);
 </script>

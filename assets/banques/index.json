@@ -1,0 +1,282 @@
+{
+ "00-seeds": {
+  "nom": "00 Seeds",
+  "fichier": "00-seeds.webp",
+  "fond": "clair"
+ },
+ "absolute-cannabis-seeds": {
+  "nom": "Absolute Cannabis Seeds",
+  "fichier": "absolute-cannabis-seeds.webp",
+  "fond": "sombre"
+ },
+ "ace-seeds": {
+  "nom": "Ace Seeds",
+  "fichier": "ace-seeds.svg",
+  "fond": "sombre"
+ },
+ "advanced-seeds": {
+  "nom": "Advanced Seeds",
+  "fichier": "advanced-seeds.webp",
+  "fond": "clair"
+ },
+ "anesia-seeds": {
+  "nom": "Anesia Seeds",
+  "fichier": "anesia-seeds.webp",
+  "fond": "clair"
+ },
+ "barney-s-farm": {
+  "nom": "Barney's Farm",
+  "fichier": "barney-s-farm.webp",
+  "fond": "sombre"
+ },
+ "bask-triangle-farms": {
+  "nom": "Bask Triangle Farms",
+  "fichier": "bask-triangle-farms.webp",
+  "fond": "clair"
+ },
+ "blackskull": {
+  "nom": "Blackskull",
+  "fichier": "blackskull.webp",
+  "fond": "clair"
+ },
+ "blimburn-seeds": {
+  "nom": "Blimburn Seeds",
+  "fichier": "blimburn-seeds.webp",
+  "fond": "clair"
+ },
+ "bsf-seeds": {
+  "nom": "BSF Seeds",
+  "fichier": "bsf-seeds.webp",
+  "fond": "sombre"
+ },
+ "buddha-seeds": {
+  "nom": "Buddha Seeds",
+  "fichier": "buddha-seeds.webp",
+  "fond": "clair"
+ },
+ "conscious-genetics": {
+  "nom": "Conscious Genetics",
+  "fichier": "conscious-genetics.webp",
+  "fond": "sombre"
+ },
+ "dahood-urban-seeds": {
+  "nom": "Dahood Urban Seeds",
+  "fichier": "dahood-urban-seeds.webp",
+  "fond": "clair"
+ },
+ "dr-underground": {
+  "nom": "Dr Underground",
+  "fichier": "dr-underground.webp",
+  "fond": "clair"
+ },
+ "dutch-passion": {
+  "nom": "Dutch Passion",
+  "fichier": "dutch-passion.webp",
+  "fond": "clair"
+ },
+ "elev8-seeds": {
+  "nom": "Elev8 Seeds",
+  "fichier": "elev8-seeds.webp",
+  "fond": "clair"
+ },
+ "empire-seeds-bank": {
+  "nom": "Empire Seeds Bank",
+  "fichier": "empire-seeds-bank.webp",
+  "fond": "sombre"
+ },
+ "enigma-genetics": {
+  "nom": "Enigma Genetics",
+  "fichier": "enigma-genetics.svg",
+  "fond": "sombre"
+ },
+ "fast-buds": {
+  "nom": "Fast Buds",
+  "fichier": "fast-buds.svg",
+  "fond": "sombre"
+ },
+ "french-touch-seeds": {
+  "nom": "French Touch Seeds",
+  "fichier": "french-touch-seeds.webp",
+  "fond": "clair"
+ },
+ "g13-labs": {
+  "nom": "G13 Labs",
+  "fichier": "g13-labs.webp",
+  "fond": "clair"
+ },
+ "genehtik-seeds": {
+  "nom": "Genehtik Seeds",
+  "fichier": "genehtik-seeds.webp",
+  "fond": "clair"
+ },
+ "grand-cru-genetics": {
+  "nom": "Grand Cru Genetics",
+  "fichier": "grand-cru-genetics.svg",
+  "fond": "clair"
+ },
+ "green-house": {
+  "nom": "Green House",
+  "fichier": "green-house.svg",
+  "fond": "clair"
+ },
+ "heavyweight-seeds": {
+  "nom": "Heavyweight Seeds",
+  "fichier": "heavyweight-seeds.webp",
+  "fond": "clair"
+ },
+ "high-speed-buds": {
+  "nom": "High Speed Buds",
+  "fichier": "high-speed-buds.webp",
+  "fond": "clair"
+ },
+ "humboldt-seeds-company": {
+  "nom": "Humboldt Seeds Company",
+  "fichier": "humboldt-seeds-company.webp",
+  "fond": "sombre"
+ },
+ "k-c-brains": {
+  "nom": "K.C. Brains",
+  "fichier": "k-c-brains.webp",
+  "fond": "clair"
+ },
+ "kannabia-seeds": {
+  "nom": "Kannabia Seeds",
+  "fichier": "kannabia-seeds.svg",
+  "fond": "clair"
+ },
+ "karma-genetics": {
+  "nom": "Karma Genetics",
+  "fichier": "karma-genetics.webp",
+  "fond": "clair"
+ },
+ "medical-seeds": {
+  "nom": "Medical Seeds",
+  "fichier": "medical-seeds.webp",
+  "fond": "clair"
+ },
+ "mr-nice": {
+  "nom": "Mr. Nice",
+  "fichier": "mr-nice.webp",
+  "fond": "sombre"
+ },
+ "nirvana": {
+  "nom": "Nirvana",
+  "fichier": "nirvana.webp",
+  "fond": "clair"
+ },
+ "original-sensible-seeds": {
+  "nom": "Original Sensible Seeds",
+  "fichier": "original-sensible-seeds.webp",
+  "fond": "clair"
+ },
+ "paradise-seeds": {
+  "nom": "Paradise Seeds",
+  "fichier": "paradise-seeds.webp",
+  "fond": "sombre"
+ },
+ "perfect-tree": {
+  "nom": "Perfect Tree",
+  "fichier": "perfect-tree.webp",
+  "fond": "clair"
+ },
+ "philosopher": {
+  "nom": "Philosopher",
+  "fichier": "philosopher.svg",
+  "fond": "clair"
+ },
+ "positronics-seeds": {
+  "nom": "Positronics Seeds",
+  "fichier": "positronics-seeds.webp",
+  "fond": "clair"
+ },
+ "pure-instinto": {
+  "nom": "Pure Instinto",
+  "fichier": "pure-instinto.webp",
+  "fond": "sombre"
+ },
+ "pyramid-seeds": {
+  "nom": "Pyramid Seeds",
+  "fichier": "pyramid-seeds.webp",
+  "fond": "sombre"
+ },
+ "r-kiem-seeds": {
+  "nom": "R-Kiem Seeds",
+  "fichier": "r-kiem-seeds.webp",
+  "fond": "clair"
+ },
+ "ripper-seeds": {
+  "nom": "Ripper Seeds",
+  "fichier": "ripper-seeds.webp",
+  "fond": "clair"
+ },
+ "royal-queen": {
+  "nom": "Royal Queen",
+  "fichier": "royal-queen.svg",
+  "fond": "clair"
+ },
+ "seeds-of-anarchy": {
+  "nom": "Seeds Of Anarchy",
+  "fichier": "seeds-of-anarchy.webp",
+  "fond": "sombre"
+ },
+ "seedstockers": {
+  "nom": "Seedstockers",
+  "fichier": "seedstockers.webp",
+  "fond": "clair"
+ },
+ "sensi-seeds": {
+  "nom": "Sensi Seeds",
+  "fichier": "sensi-seeds.svg",
+  "fond": "clair"
+ },
+ "serious-seeds": {
+  "nom": "Serious Seeds",
+  "fichier": "serious-seeds.svg",
+  "fond": "clair"
+ },
+ "soma-seeds": {
+  "nom": "Soma Seeds",
+  "fichier": "soma-seeds.webp",
+  "fond": "clair"
+ },
+ "strain-hunters-seeds": {
+  "nom": "Strain Hunters Seeds",
+  "fichier": "strain-hunters-seeds.svg",
+  "fond": "sombre"
+ },
+ "sweet-seeds": {
+  "nom": "Sweet Seeds",
+  "fichier": "sweet-seeds.webp",
+  "fond": "clair"
+ },
+ "t-h-seeds": {
+  "nom": "T.H. Seeds",
+  "fichier": "t-h-seeds.webp",
+  "fond": "clair"
+ },
+ "the-cali-connection": {
+  "nom": "The Cali Connection",
+  "fichier": "the-cali-connection.webp",
+  "fond": "clair"
+ },
+ "tramuntana-seeds": {
+  "nom": "Tramuntana Seeds",
+  "fichier": "tramuntana-seeds.webp",
+  "fond": "clair"
+ },
+ "triploid-genetics": {
+  "nom": "Triploid Genetics",
+  "fichier": "triploid-genetics.webp",
+  "fond": "clair"
+ },
+ "world-breeders": {
+  "nom": "World Breeders",
+  "fichier": "world-breeders.webp",
+  "fond": "clair"
+ },
+ "zmoothiez": {
+  "nom": "ZmoothieZ",
+  "fichier": "zmoothiez.svg",
+  "fond": "clair"
+ }
+}

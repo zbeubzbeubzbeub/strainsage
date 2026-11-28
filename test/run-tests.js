@@ -44,6 +44,20 @@ t('initiales : mots vides ignorés',()=>{eq(C.initials2('sweet afghani delicious
 t('clé de breeder : K.C. BRAINS = KC Brains',()=>{eq(C.breederKey('K.C. BRAINS'),C.breederKey('KC Brains'));});
 t('clé de breeder : FAST BUDS = FastBuds Seeds',()=>{eq(C.breederKey('FAST BUDS'),C.breederKey('FastBuds Seeds'));});
 t('clé de breeder : casse et « Seeds »',()=>{eq(C.breederKey('SWEET SEEDS'),'sweet');eq(C.breederKey('Sweet Seeds'),'sweet');});
+// logos de banques : marques réelles du grossiste (champ « marca » de Garden Seeds)
+const BQ=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/banques/index.json'),'utf8'));
+t('logo : chaque entrée de index.json a un fichier présent',()=>{Object.keys(BQ).forEach(s=>{ok(BQ[s].nom&&fs.existsSync(path.join(ROOT,'assets/banques',BQ[s].fichier)),s);});});
+t('logo : chaque banque se retrouve par son propre nom',()=>{Object.keys(BQ).forEach(s=>eq(C.banqueSlug(BQ[s].nom,BQ),s,BQ[s].nom));});
+t('logo : apostrophes, casse, ponctuation, « Seeds »',()=>{
+  [["Barney's Farm",'barney-s-farm'],['BARNEYS FARM','barney-s-farm'],['Barney’s Farm','barney-s-farm'],['K.C. Brains','k-c-brains'],['KC BRAINS','k-c-brains'],
+   ['T.H. Seeds','t-h-seeds'],['TH Seeds','t-h-seeds'],['Mr Nice Seeds','mr-nice'],['Mr. Nice','mr-nice'],['Royal Queen Seeds','royal-queen'],['Dr. Underground','dr-underground'],
+   ['Tramuntana','tramuntana-seeds'],['Cali Connection','the-cali-connection'],['00 Seeds','00-seeds'],['Seed Stockers','seedstockers'],['Greenhouse Seeds','green-house']].forEach(x=>eq(C.banqueSlug(x[0],BQ),x[1],x[0]));});
+t('logo : sous-collections et collaborations',()=>{
+  [['Fast Buds Auto','fast-buds'],['FastBuds Seeds','fast-buds'],['420 Fastbuds','fast-buds'],["Barney's Farm Limited Edition",'barney-s-farm'],
+   ['Ripper Seeds Ed. Limitadas','ripper-seeds'],['Sensi Seeds Research','sensi-seeds'],['Pyramid Seeds Regular','pyramid-seeds']].forEach(x=>eq(C.banqueSlug(x[0],BQ),x[1],x[0]));});
+t('logo : banques distinctes ou inconnues → aucun logo',()=>{
+  ['Humboldt Seed Organization','Sensible Seeds','White Label','Dinafem','Seeds','','—',null,'The Original Big Buddha Family Farms'].forEach(b=>eq(C.banqueSlug(b,BQ),null,String(b)));
+  eq(C.banqueSlug('Original Sensible Seeds',BQ),'original-sensible-seeds');eq(C.banqueSlug("Barney's Farm",null),null);});
 t('clé de catalogue côté chat = nom de base de l\'admin',()=>{eq(C.key0('S.A.D.'),'sad');eq(C.key0('Crème  Brûlée'),'creme brulee');});
 
 t('descripcionCorta : THC, floraison, production, hauteur',()=>{const d=C.parseDesc('THC: 20-22% Floración: 8-9 semanas Producción: 500 g/m2 Altura: 100-150 cm');

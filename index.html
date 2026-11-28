@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=20261027">
+<link rel="stylesheet" href="theme.css?v=20261128">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -543,7 +543,7 @@ button.lt-pill:hover{border-color:var(--gold);color:var(--gold-text)}
 .ogs-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .ogs-card{flex:0 0 260px;scroll-snap-align:start;display:flex;gap:12px;align-items:flex-start;padding:10px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);color:var(--ink);text-decoration:none;transition:border-color .15s}
 .ogs-card:hover{border-color:var(--gold)}
-.ogs-card img{width:64px;height:64px;object-fit:cover;border-radius:var(--r);flex-shrink:0;background:var(--sunken)}
+.ogs-card>img{width:64px;height:64px;object-fit:cover;border-radius:var(--r);flex-shrink:0;background:var(--sunken)}
 .ogs-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
 .ogs-txt b{font-family:var(--font-display);font-weight:500;font-size:17px;line-height:1.1}
 .ogs-txt small{font-size:12.5px;color:var(--ink3)}
@@ -702,10 +702,11 @@ button.lt-pill:hover{border-color:var(--gold);color:var(--gold-text)}
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="gd-reference.js?v=20261021"></script>
-<script src="gst-core.js?v=20261021"></script>
+<script src="gst-core.js?v=20261128"></script>
+<script src="banques.js?v=20261128"></script>
 <script src="lightbox.js?v=20261027"></script>
 <script src="varietes.js?v=20261111"></script>
-<script src="ogsfarm.js?v=20261111"></script>
+<script src="ogsfarm.js?v=20261128"></script>
 <script>
 /* ══ THÈME ══ */
 function updateThemeLabel(t){
@@ -1204,7 +1205,7 @@ function buildCard(s){
     // tous les packs commandables de la variété : nombre de graines, prix public, stock limité (lignes de catalogue)
     var packs=VarDB.packsOf?VarDB.packsOf(g):[g];
     var packHtml=packs.map(function(p){return '<li class="cat-line"><span class="cat-name">'+esc(VarDB.seedsLabel?VarDB.seedsLabel(p):(p.nb?p.nb+' graines':'paquet'))+(p.dispo===2?'<span class="sc-low">stock limité</span>':'')+'</span><span class="cat-dots" aria-hidden="true"></span><span class="cat-price">'+(p.pvp!=null?esc(VarDB.euro(p.pvp)):'—')+'</span></li>';}).join('');
-    var orderMeta=esc([g.breeder,g.type?({fem:'féminisée',auto:'autofloraison',regular:'régulière'})[g.type]:''].filter(Boolean).join(' · '));
+    var orderMeta=(window.Banques?Banques.logo(g.breeder,26):'')+esc([g.breeder,g.type?({fem:'féminisée',auto:'autofloraison',regular:'régulière'})[g.type]:''].filter(Boolean).join(' · '));
     order='<section class="sc-order"><div class="sc-order-head"><h4>À commander</h4>'+(orderMeta?'<span class="sc-order-meta">'+orderMeta+'</span>':'')+'</div><div class="double-filet" aria-hidden="true"></div>'+
       (packHtml?'<ul class="sc-packs">'+packHtml+'</ul>':'<p class="sc-order-out">En rupture chez le fournisseur</p>')+'</section>';
   }
@@ -1212,8 +1213,9 @@ function buildCard(s){
   row('Arômes',fiche&&fiche.gouts&&fiche.gouts.length?esc(fiche.gouts.join(', ')):(s.flavor&&cleanVal(s.flavor)?esc(s.flavor):''));
   row('Culture',s.culture_tips?esc(s.culture_tips):'');
   var dispo=fiche&&window.VarDB&&!g?VarDB.banques(fiche):[];
-  if(dispo.length)row('Dispo chez',dispo.slice(0,8).map(esc).join(', ')+(dispo.length>8?' <span style="color:var(--ink3)">et '+(dispo.length-8)+' autres</span>':''));
-  else if(!g&&ref&&ref.breeders&&ref.breeders.length)row('Breeders',ref.breeders.slice(0,6).map(b=>esc(b.name)).filter(Boolean).join(', '));
+  var bq=function(b){return window.Banques?Banques.nom(b,18):esc(b);};
+  if(dispo.length)row('Dispo chez',dispo.slice(0,8).map(bq).join(', ')+(dispo.length>8?' <span style="color:var(--ink3)">et '+(dispo.length-8)+' autres</span>':''));
+  else if(!g&&ref&&ref.breeders&&ref.breeders.length)row('Breeders',ref.breeders.slice(0,6).filter(b=>b.name).map(b=>bq(b.name)).join(', '));
   if(fiche&&fiche.terpenes&&fiche.terpenes.length&&!(s.terpenes&&s.terpenes.length))row('Terpènes',fiche.terpenes.slice(0,5).map(esc).join(', '));
   var desc=fiche&&fiche.descendants&&fiche.descendants.length?fiche.descendants.map(d=>d.nom):(ref&&ref.descendants&&ref.descendants.length?ref.descendants.map(d=>d.name):[]);
   if(desc.length)row('Descendants',desc.slice(0,5).map(esc).join(', '));
