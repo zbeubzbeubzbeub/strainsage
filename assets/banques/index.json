@@ -54,15 +54,35 @@
   "fichier": "buddha-seeds.webp",
   "fond": "clair"
  },
+ "cbd-buds": {
+  "nom": "CBD+ Buds",
+  "fichier": "cbd-buds.webp",
+  "fond": "clair"
+ },
+ "compound-genetics": {
+  "nom": "Compound Genetics",
+  "fichier": "compound-genetics.webp",
+  "fond": "sombre"
+ },
  "conscious-genetics": {
   "nom": "Conscious Genetics",
   "fichier": "conscious-genetics.webp",
   "fond": "sombre"
  },
+ "cookies-seed-bank": {
+  "nom": "Cookies Seed Bank",
+  "fichier": "cookies-seed-bank.webp",
+  "fond": "clair"
+ },
  "dahood-urban-seeds": {
   "nom": "Dahood Urban Seeds",
   "fichier": "dahood-urban-seeds.webp",
   "fond": "clair"
+ },
+ "dna-genetics": {
+  "nom": "DNA Genetics",
+  "fichier": "dna-genetics.webp",
+  "fond": "sombre"
  },
  "dr-underground": {
   "nom": "Dr Underground",
@@ -79,6 +99,11 @@
   "fichier": "elev8-seeds.webp",
   "fond": "clair"
  },
+ "elite-seeds": {
+  "nom": "Elite Seeds",
+  "fichier": "elite-seeds.webp",
+  "fond": "clair"
+ },
  "empire-seeds-bank": {
   "nom": "Empire Seeds Bank",
   "fichier": "empire-seeds-bank.webp",
@@ -89,10 +114,25 @@
   "fichier": "enigma-genetics.svg",
   "fond": "sombre"
  },
+ "eva-seeds": {
+  "nom": "Eva Seeds",
+  "fichier": "eva-seeds.webp",
+  "fond": "clair"
+ },
+ "expert-seeds": {
+  "nom": "Expert Seeds",
+  "fichier": "expert-seeds.webp",
+  "fond": "clair"
+ },
  "fast-buds": {
   "nom": "Fast Buds",
   "fichier": "fast-buds.svg",
   "fond": "sombre"
+ },
+ "female-seeds": {
+  "nom": "Female Seeds",
+  "fichier": "female-seeds.webp",
+  "fond": "clair"
  },
  "french-touch-seeds": {
   "nom": "French Touch Seeds",
@@ -104,14 +144,34 @@
   "fichier": "g13-labs.webp",
   "fond": "clair"
  },
+ "garden-of-green-seeds": {
+  "nom": "Garden Of Green Seeds",
+  "fichier": "garden-of-green-seeds.webp",
+  "fond": "clair"
+ },
  "genehtik-seeds": {
   "nom": "Genehtik Seeds",
   "fichier": "genehtik-seeds.webp",
   "fond": "clair"
  },
+ "geneseeds": {
+  "nom": "Geneseeds",
+  "fichier": "geneseeds.webp",
+  "fond": "clair"
+ },
  "grand-cru-genetics": {
   "nom": "Grand Cru Genetics",
   "fichier": "grand-cru-genetics.svg",
+  "fond": "clair"
+ },
+ "grassomatic": {
+  "nom": "Grassomatic",
+  "fichier": "grassomatic.webp",
+  "fond": "sombre"
+ },
+ "grateful-seeds": {
+  "nom": "Grateful Seeds",
+  "fichier": "grateful-seeds.webp",
   "fond": "clair"
  },
  "green-house": {
@@ -127,6 +187,11 @@
  "high-speed-buds": {
   "nom": "High Speed Buds",
   "fichier": "high-speed-buds.webp",
+  "fond": "clair"
+ },
+ "humboldt-seed-organization": {
+  "nom": "Humboldt Seed Organization",
+  "fichier": "humboldt-seed-organization.webp",
   "fond": "clair"
  },
  "humboldt-seeds-company": {
@@ -149,15 +214,30 @@
   "fichier": "karma-genetics.webp",
   "fond": "clair"
  },
+ "mamiko-seeds": {
+  "nom": "Mamiko Seeds",
+  "fichier": "mamiko-seeds.webp",
+  "fond": "clair"
+ },
  "medical-seeds": {
   "nom": "Medical Seeds",
   "fichier": "medical-seeds.webp",
+  "fond": "clair"
+ },
+ "monster-genetics": {
+  "nom": "Monster Genetics",
+  "fichier": "monster-genetics.webp",
   "fond": "clair"
  },
  "mr-nice": {
   "nom": "Mr. Nice",
   "fichier": "mr-nice.webp",
   "fond": "sombre"
+ },
+ "nemeseeds": {
+  "nom": "Nemeseeds",
+  "fichier": "nemeseeds.webp",
+  "fond": "clair"
  },
  "nirvana": {
   "nom": "Nirvana",
@@ -214,6 +294,11 @@
   "fichier": "royal-queen.svg",
   "fond": "clair"
  },
+ "sacred-terps": {
+  "nom": "Sacred Terps",
+  "fichier": "sacred-terps.webp",
+  "fond": "clair"
+ },
  "seeds-of-anarchy": {
   "nom": "Seeds Of Anarchy",
   "fichier": "seeds-of-anarchy.webp",
@@ -234,9 +319,19 @@
   "fichier": "serious-seeds.svg",
   "fond": "clair"
  },
+ "silent-seeds": {
+  "nom": "Silent Seeds",
+  "fichier": "silent-seeds.svg",
+  "fond": "sombre"
+ },
  "soma-seeds": {
   "nom": "Soma Seeds",
   "fichier": "soma-seeds.webp",
+  "fond": "clair"
+ },
+ "spice-of-life": {
+  "nom": "Spice Of Life",
+  "fichier": "spice-of-life.webp",
   "fond": "clair"
  },
  "strain-hunters-seeds": {
@@ -259,6 +354,11 @@
   "fichier": "the-cali-connection.webp",
   "fond": "clair"
  },
+ "the-original-big-buddha-family-farms": {
+  "nom": "The Original Big Buddha Family Farms",
+  "fichier": "the-original-big-buddha-family-farms.webp",
+  "fond": "clair"
+ },
  "tramuntana-seeds": {
   "nom": "Tramuntana Seeds",
   "fichier": "tramuntana-seeds.webp",
@@ -267,6 +367,16 @@
  "triploid-genetics": {
   "nom": "Triploid Genetics",
   "fichier": "triploid-genetics.webp",
+  "fond": "clair"
+ },
+ "vision-seeds": {
+  "nom": "Vision Seeds",
+  "fichier": "vision-seeds.webp",
+  "fond": "clair"
+ },
+ "white-label": {
+  "nom": "White Label",
+  "fichier": "white-label.webp",
   "fond": "clair"
  },
  "world-breeders": {

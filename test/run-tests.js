@@ -56,8 +56,21 @@ t('logo : sous-collections et collaborations',()=>{
   [['Fast Buds Auto','fast-buds'],['FastBuds Seeds','fast-buds'],['420 Fastbuds','fast-buds'],["Barney's Farm Limited Edition",'barney-s-farm'],
    ['Ripper Seeds Ed. Limitadas','ripper-seeds'],['Sensi Seeds Research','sensi-seeds'],['Pyramid Seeds Regular','pyramid-seeds']].forEach(x=>eq(C.banqueSlug(x[0],BQ),x[1],x[0]));});
 t('logo : banques distinctes ou inconnues → aucun logo',()=>{
-  ['Humboldt Seed Organization','Sensible Seeds','White Label','Dinafem','Seeds','','—',null,'The Original Big Buddha Family Farms'].forEach(b=>eq(C.banqueSlug(b,BQ),null,String(b)));
-  eq(C.banqueSlug('Original Sensible Seeds',BQ),'original-sensible-seeds');eq(C.banqueSlug("Barney's Farm",null),null);});
+  ['Sensible Seeds','Dinafem','Seeds','','—',null,'Quercus Seeds'].forEach(b=>eq(C.banqueSlug(b,BQ),null,String(b)));
+  eq(C.banqueSlug('Original Sensible Seeds',BQ),'original-sensible-seeds');eq(C.banqueSlug("Barney's Farm",null),null);eq(C.banqueSlugs('Dinafem',BQ),[]);});
+t('logo : homonymes partiels gardent chacun leur banque',()=>{
+  eq(C.banqueSlug('Humboldt Seed Organization',BQ),'humboldt-seed-organization');eq(C.banqueSlug('Humboldt Seeds Company',BQ),'humboldt-seeds-company');
+  eq(C.banqueSlugs('The Original Big Buddha Family Farms',BQ),['the-original-big-buddha-family-farms']);eq(C.banqueSlug('Buddha Seeds',BQ),'buddha-seeds');});
+t('logo : variante « Regular » → banque de base',()=>{
+  eq(C.banqueSlugs('Mamiko Seeds Regular',BQ),['mamiko-seeds']);eq(C.banqueSlugs('Pyramid Seeds Regular',BQ),['pyramid-seeds']);
+  // Phenomenom Genetics n'a pas encore de logo : la variante suivra dès qu'il sera ajouté
+  eq(C.banqueSlugs('Phenomenom Genetics Regular',BQ),[]);
+  const P=Object.assign({'phenomenom-genetics':{nom:'Phenomenom Genetics',fichier:'x.webp',fond:'clair'}},BQ);
+  eq(C.banqueSlugs('Phenomenom Genetics Regular',P),['phenomenom-genetics']);eq(C.banqueSlugs('Phenomenom Genetics',P),['phenomenom-genetics']);});
+t('logo : « Geneseeds y Nemeseeds » = deux banques, sans erreur',()=>{
+  eq(C.banqueSlugs('Geneseeds y Nemeseeds',BQ),['geneseeds','nemeseeds']);eq(C.banqueSlug('Geneseeds y Nemeseeds',BQ),'geneseeds');
+  eq(C.banqueSlugs('Geneseeds',BQ),['geneseeds']);eq(C.banqueSlugs('Nemeseeds',BQ),['nemeseeds']);
+  const sans=Object.assign({},BQ);delete sans.geneseeds;eq(C.banqueSlugs('Geneseeds y Nemeseeds',sans),['nemeseeds']);});
 t('clé de catalogue côté chat = nom de base de l\'admin',()=>{eq(C.key0('S.A.D.'),'sad');eq(C.key0('Crème  Brûlée'),'creme brulee');});
 
 t('descripcionCorta : THC, floraison, production, hauteur',()=>{const d=C.parseDesc('THC: 20-22% Floración: 8-9 semanas Producción: 500 g/m2 Altura: 100-150 cm');
